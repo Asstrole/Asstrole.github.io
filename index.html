@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aporia Atelier | Local-First Scholarly Research Suite for Obsidian &amp; Zotero</title>
+  <meta name="description" content="Aporia Atelier: 16 open-source, local-first plugins connecting Zotero 7–10, Obsidian, and MCP across the full scholarly pipeline from library ingest to verified manuscript." />
+  <meta property="og:title" content="Aporia Atelier · Scholarly Research Suite" />
+  <meta property="og:description" content="16 open-source, local-first tools for Obsidian &amp; Zotero: Library Ingest, 9-Slot Coding, Plain-Markdown CAQDAS, Verbatim AI Triage, Synthesis, Manuscript Compilation, and Provenance Audit." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aporiaatelier.org/" />
+  <meta property="og:image" content="https://aporiaatelier.org/assets/suite-social-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/aporia-atelier-orb.svg" />
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --bg-card: #121622;
+      --bg-card-hover: #181d2d;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-accent: rgba(139, 92, 246, 0.45);
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #a78bfa;
+      --accent-solid: #7c3aed;
+      --accent-hover: #6d28d9;
+      --emerald: #34d399;
+      --shadow: 0 12px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f8fafc;
+        --bg-card: #ffffff;
+        --bg-card-hover: #f5f3ff;
+        --border: rgba(15, 23, 42, 0.12);
+        --border-accent: rgba(109, 40, 217, 0.35);
+        --fg: #0f172a;
+        --muted: #475569;
+        --accent: #6d28d9;
+        --accent-solid: #6d28d9;
+        --accent-hover: #5b21b6;
+        --emerald: #047857;
+        --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 42% at 50% -10%, rgba(124, 58, 237, 0.22), transparent 70%),
+        var(--bg);
+      color: var(--fg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+    }
+
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .pill-img {
+      width: 308px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .orb-img {
+      width: 148px;
+      height: 148px;
+      display: block;
+      filter: drop-shadow(0 0 24px rgba(124, 58, 237, 0.4));
+    }
+
+    .release-date-img {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--muted);
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .trust-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--muted);
+    }
+
+    .beta-callouts {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .beta-callout-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-accent);
+      background: var(--bg-card);
+      font-size: 13.5px;
+      color: var(--fg);
+      box-shadow: var(--shadow);
+    }
+
+    .beta-callout-row img {
+      flex: 0 0 auto;
+      display: block;
+    }
+
+    .trust-pill.is-emerald {
+      border-color: rgba(16, 185, 129, 0.42);
+      color: var(--emerald);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--fg);
+      transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .btn-primary {
+      background: var(--accent-solid);
+      border-color: rgba(167, 139, 250, 0.55);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.18rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-head span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 17px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 130ms ease, border-color 130ms ease, background 130ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-accent);
+      background: var(--bg-card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .layer {
+      font-size: 10.5px;
+      font-weight: 750;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--lc-bd, var(--border-accent));
+      background: var(--lc-bg, rgba(139, 92, 246, 0.14));
+      color: var(--lc, var(--accent));
+      white-space: nowrap;
+    }
+
+    .card[data-tone="zotero"]        { --lc: #f87171; --lc-bg: rgba(248, 113, 113, 0.13); --lc-bd: rgba(248, 113, 113, 0.42); }
+    .card[data-tone="sentinel"]      { --lc: #34d399; --lc-bg: rgba(52, 211, 153, 0.13);  --lc-bd: rgba(52, 211, 153, 0.42); }
+    .card[data-tone="notetaker"]     { --lc: #f59e0b; --lc-bg: rgba(245, 158, 11, 0.13);  --lc-bd: rgba(245, 158, 11, 0.42); }
+    .card[data-tone="qual"]          { --lc: #e879f9; --lc-bg: rgba(232, 121, 249, 0.13); --lc-bd: rgba(232, 121, 249, 0.42); }
+    .card[data-tone="triage"]        { --lc: #38bdf8; --lc-bg: rgba(56, 189, 248, 0.13);  --lc-bd: rgba(56, 189, 248, 0.42); }
+    .card[data-tone="constellation"] { --lc: #a78bfa; --lc-bg: rgba(167, 139, 250, 0.14); --lc-bd: rgba(167, 139, 250, 0.44); }
+    .card[data-tone="loom"]          { --lc: #fb923c; --lc-bg: rgba(251, 146, 60, 0.13);  --lc-bd: rgba(251, 146, 60, 0.42); }
+    .card[data-tone="provenance"]    { --lc: #fbbf24; --lc-bg: rgba(251, 191, 36, 0.13);  --lc-bd: rgba(251, 191, 36, 0.44); }
+    .card[data-tone="organon"]       { --lc: #c084fc; --lc-bg: rgba(192, 132, 252, 0.13); --lc-bd: rgba(192, 132, 252, 0.44); }
+    .card[data-tone="fleet"]         { --lc: #a78bfa; --lc-bg: rgba(167, 139, 250, 0.14); --lc-bd: rgba(167, 139, 250, 0.44); }
+    .card[data-tone="mcp"]           { --lc: #60a5fa; --lc-bg: rgba(96, 165, 250, 0.13);  --lc-bd: rgba(96, 165, 250, 0.42); }
+
+    @media (prefers-color-scheme: light) {
+      .card[data-tone="zotero"]        { --lc: #b91c1c; --lc-bg: rgba(185, 28, 28, 0.08);  --lc-bd: rgba(185, 28, 28, 0.32); }
+      .card[data-tone="sentinel"]      { --lc: #047857; --lc-bg: rgba(4, 120, 87, 0.08);   --lc-bd: rgba(4, 120, 87, 0.32); }
+      .card[data-tone="notetaker"]     { --lc: #92400e; --lc-bg: rgba(180, 83, 9, 0.09);   --lc-bd: rgba(180, 83, 9, 0.34); }
+      .card[data-tone="qual"]          { --lc: #86198f; --lc-bg: rgba(162, 28, 175, 0.08); --lc-bd: rgba(162, 28, 175, 0.32); }
+      .card[data-tone="triage"]        { --lc: #0369a1; --lc-bg: rgba(3, 105, 161, 0.08);  --lc-bd: rgba(3, 105, 161, 0.32); }
+      .card[data-tone="constellation"] { --lc: #5b21b6; --lc-bg: rgba(91, 33, 182, 0.08);  --lc-bd: rgba(91, 33, 182, 0.32); }
+      .card[data-tone="loom"]          { --lc: #9a3412; --lc-bg: rgba(194, 65, 12, 0.08);  --lc-bd: rgba(194, 65, 12, 0.32); }
+      .card[data-tone="provenance"]    { --lc: #92400e; --lc-bg: rgba(180, 83, 9, 0.09);   --lc-bd: rgba(180, 83, 9, 0.34); }
+      .card[data-tone="organon"]       { --lc: #6b21a8; --lc-bg: rgba(126, 34, 206, 0.08); --lc-bd: rgba(126, 34, 206, 0.32); }
+      .card[data-tone="fleet"]         { --lc: #5b21b6; --lc-bg: rgba(91, 33, 182, 0.08);  --lc-bd: rgba(91, 33, 182, 0.32); }
+      .card[data-tone="mcp"]           { --lc: #1d4ed8; --lc-bg: rgba(29, 78, 216, 0.08);  --lc-bd: rgba(29, 78, 216, 0.32); }
+    }
+
+    pre.bib-box {
+      margin: 6px 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 11px;
+      line-height: 1.42;
+      overflow-x: auto;
+      color: var(--fg);
+    }
+
+    .ver {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      margin: 2px 0 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--fg);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1 1 auto;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--accent);
+      font-weight: 600;
+      padding-top: 4px;
+    }
+
+    footer {
+      margin-top: 52px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img class="pill-img" src="assets/aporia-atelier-pill.svg" width="308" height="48" alt="Aporia Atelier" />
+      <img class="orb-img" src="assets/aporia-atelier-orb.svg" width="148" height="148" alt="Aporia Atelier Orb Emblem (Beta)" />
+      <img class="release-date-img" src="assets/release-date-badge.svg" width="284" height="26" alt="Public Beta Release · December 25, 2026" />
+      <h1>Local-First Scholarly Research Suite</h1>
+      <p class="lead">
+        Sixteen open-source plugins uniting Zotero 7–10, Obsidian, and MCP across the full academic workflow:
+        library ingest, 9-slot semantic coding, plain-Markdown CAQDAS, verbatim &amp; $0.00 offline triage, corpus synthesis,
+        manuscript compilation, quote-level provenance auditing, and L0 → L5 Study Chronicle memory.
+      </p>
+      <div class="trust-row">
+        <span class="trust-pill is-emerald">100% Local-First &amp; Zero Telemetry</span>
+        <span class="trust-pill">13 Shared Pure-JS Cores + 3 Pipeline UI/CSS Files (16 Byte-Identical Modules / 70 Synced Copies)</span>
+        <span class="trust-pill">18 Dark/Light Multi-Tab Visual Studio Guides</span>
+        <span class="trust-pill">L0 → L5 Study Chronicle &amp; 6-Folder .qdc Share Kits</span>
+        <span class="trust-pill">IRB Pseudonym Shield, F4 Suite Doctor &amp; Capture Cart 2.0</span>
+        <span class="trust-pill">MIT Licensed</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Asstrole" target="_blank" rel="noopener">Explore All 16 Repositories on GitHub →</a>
+        <a class="btn" href="#obsidian">Obsidian Plugins (9)</a>
+        <a class="btn" href="#zotero">Zotero 7–10 Add-ons (6)</a>
+        <a class="btn" href="#mcp">MCP Bridge (1)</a>
+        <a class="btn" href="#transparency">Testing &amp; APA 7 Citation</a>
+      </div>
+      <div class="beta-callouts">
+        <div class="beta-callout-row">
+          <img src="assets/bento-beta-alert.svg" width="72" height="44" alt="Beta Alert" />
+          <div><strong>ALERT:</strong> This software is in <strong>Public Beta</strong>. Core workflows are feature-complete and heavily tested, though rough edges may remain: back up your vault and Zotero library first, and press <code>F4</code> (<strong>Organon Suite Doctor</strong>) or use the built-in reporting tools to file PII-scrubbed feedback effortlessly.</div>
+        </div>
+        <div class="beta-callout-row">
+          <img src="assets/bento-suite-install.svg" width="72" height="44" alt="Suite Quick Install" />
+          <div><strong>NOTE:</strong> Bootstrap <strong>Vault Fleet Sync</strong> or <strong>Taxonomy Triage</strong> via <strong>BRAT</strong> (or a GitHub Release <code>.xpi</code> / <code>.zip</code>), then copy companion BRAT slugs in 1 click (or download Zotero <code>.xpi</code> releases) from <strong>Vault Fleet Sync</strong> or <strong>Taxonomy Triage&#39;s Command Center (Cockpit Tab)</strong>. Suggestions and feedback are encouraged for future updates.</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="obsidian">
+      <div class="section-head">
+        <h2>Obsidian Plugins (L0 → L5)</h2>
+        <span>Desktop &amp; Mobile ready (Vault Fleet Sync desktop-only)</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://github.com/Asstrole/obsidian-taxonomy-zotero-sync" target="_blank" rel="noopener" data-tone="zotero">
+          <div class="card-top"><span class="layer">L0 · LIBRARY</span><span class="ver">v1.18.0</span></div>
+          <h3>Zotero Desk</h3>
+          <p>Always-on 2-way Zotero sync over localhost:23119, in-tab PDF reader, Dual-PDF Split, Visual Import Template Studio, 9-tab Library Sentinel hygiene, and L0 Study Chronicle telemetry.</p>
+          <div class="card-foot"><span>Open Repository (obsidian-taxonomy-zotero-sync) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/obsidian-taxonomy-notetaker" target="_blank" rel="noopener" data-tone="notetaker">
+          <div class="card-top"><span class="layer">L1 · CODING</span><span class="ver">v1.16.0</span></div>
+          <h3>Taxonomy Note-Taker</h3>
+          <p>Keyboard-first 9-slot semantic color palette (Alt+1..9), hierarchical #subcode chips, WCAG 2.1 AA contrast auditor, L1 Study Chronicle tracking, and Visual Summary Boxes across Obsidian &amp; Zotero.</p>
+          <div class="card-foot"><span>Open Repository (obsidian-taxonomy-notetaker) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/obsidian-qualitative-studio" target="_blank" rel="noopener" data-tone="qual">
+          <div class="card-top"><span class="layer">L1.5 · CAQDAS</span><span class="ver">v1.3.0</span></div>
+          <h3>Qualitative Studio</h3>
+          <p>Plain-Markdown CAQDAS workbench with dry-run codebook refactoring, local-only IRB Pseudonym Shield, synced audio/video transcripts, Sankey audit trail, L1.5 Share Cart staging, and REFI-QDA (.qdpx / .qdc) codebook exchange.</p>
+          <div class="card-foot"><span>Open Repository (obsidian-qualitative-studio) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/obsidian-taxonomy-triage" target="_blank" rel="noopener" data-tone="triage">
+          <div class="card-top"><span class="layer">L2 · TRIAGE</span><span class="ver">v1.33.0</span></div>
+          <h3>Taxonomy Triage &amp; Command Center</h3>
+          <p>Verbatim multimodal AI &amp; $0.00 deterministic offline triage, 9-tab Aporia Atelier Command Center (with 📜 Study Chronicle &amp; 6-folder Share Kits /06_Study_Chronicle/ + /01_Codebook/*.qdc), Research Radar, 350k NotebookLM packets, Visual Books, and FSRS Anki decks.</p>
+          <div class="card-foot"><span>Open Repository (obsidian-taxonomy-triage) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/obsidian-taxonomy-constellation" target="_blank" rel="noopener" data-tone="constellation">
+          <div class="card-top"><span class="layer">L3 · SYNTHESIS</span><span class="ver">v1.12.0</span></div>
+          <h3>Taxonomy Constellation</h3>
+          <p>Cross-corpus evidence constellation, interactive Tag Tree explorer, Track A Objective vs. Track B Epoché clustering, Devil's Advocate contradiction finder, L3 Share Cart staging, and panoramic vector murals.</p>
+          <div class="card-foot"><span>Open Repository (obsidian-taxonomy-constellation) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/obsidian-evidence-loom" target="_blank" rel="noopener" data-tone="loom">
+          <div class="card-top"><span class="layer">L3.5 · MANUSCRIPT</span><span class="ver">v1.4.0</span></div>
+          <h3>Evidence Loom</h3>
+          <p>Zero-CLI manuscript compiler turning coded research notes into submission-ready .docx, LaTeX (.tex), Quarto (.qmd), Typst (.typ), BibTeX (.bib), and Clean Markdown (.md) using APA 7, Chicago, MLA 9, and IEEE presets with provenance gates and L3.5 Share Cart staging.</p>
+          <div class="card-foot"><span>Open Repository (obsidian-evidence-loom) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/obsidian-citation-provenance" target="_blank" rel="noopener" data-tone="provenance">
+          <div class="card-top"><span class="layer">L4 · AUDIT</span><span class="ver">v1.7.0</span></div>
+          <h3>Citation Provenance Auditor</h3>
+          <p>Audits drafts and compiled .docx/.odt manuscripts word-for-word against source PDFs, checks DOIs against offline Retraction Watch, stages L4 certificates to the Share Cart, and records L4 Chronicle runs.</p>
+          <div class="card-foot"><span>Open Repository (obsidian-citation-provenance) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/obsidian-atelier-organon" target="_blank" rel="noopener" data-tone="organon">
+          <div class="card-top"><span class="layer">L5 · WORKBENCH</span><span class="ver">v1.0.0</span></div>
+          <h3>Atelier Organon</h3>
+          <p>Multi-model AI workbench (Gemini, Claude, OpenAI, Ollama, Desktop CLIs), Visual Blueprint Studio, Diff-Before-Apply guard, F4 Organon Suite Doctor, and Capture Cart 2.0 ($0.00 Smart Black-out, zoomable redaction &amp; clipboard paste).</p>
+          <div class="card-foot"><span>Open Repository (obsidian-atelier-organon) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/obsidian-vault-fleet-sync" target="_blank" rel="noopener" data-tone="fleet">
+          <div class="card-top"><span class="layer">L5 · FLEET</span><span class="ver">v2.0.0</span></div>
+          <h3>Vault Fleet Sync</h3>
+          <p>Synchronize community plugins, themes, CSS snippets, hotkeys, and 5 whitelisted Aporia Atelier channels across multiple vaults with strict per-vault Study Chronicle isolation, rollback snapshots, and encrypted Secret Relay.</p>
+          <div class="card-foot"><span>Open Repository (obsidian-vault-fleet-sync) ↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="zotero">
+      <div class="section-head">
+        <h2>Zotero 7–10 Companion Add-ons</h2>
+        <span>Native .xpi packages with automatic GitHub release updates</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://github.com/Asstrole/zotero-library-sentinel" target="_blank" rel="noopener" data-tone="sentinel">
+          <div class="card-top"><span class="layer">L0 · ZOTERO</span><span class="ver">v1.3.0</span></div>
+          <h3>Library Sentinel</h3>
+          <p>APA 7 title linting, tag case-collision merging, PDF filename normalization, preprint upgrade checks, Citation Chaser, and auto/on/off Study Chronicle staleness watch inside Zotero.</p>
+          <div class="card-foot"><span>Open Repository (zotero-library-sentinel) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/zotero-taxonomy-notetaker" target="_blank" rel="noopener" data-tone="notetaker">
+          <div class="card-top"><span class="layer">L1 · ZOTERO</span><span class="ver">v1.16.0</span></div>
+          <h3>Taxonomy Note-Taker (Zotero)</h3>
+          <p>9-slot PDF &amp; note coding parity, Nested Tag Tree explorer, cross-PDF gold links, L1 Study Chronicle tracking, and lossless 2-way color formatting with Obsidian.</p>
+          <div class="card-foot"><span>Open Repository (zotero-taxonomy-notetaker) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/zotero-taxonomy-triage" target="_blank" rel="noopener" data-tone="triage">
+          <div class="card-top"><span class="layer">L2 · ZOTERO</span><span class="ver">v1.32.0</span></div>
+          <h3>Taxonomy Triage (Zotero)</h3>
+          <p>9-tab Zotero Command Center (with 📜 Study Chronicle &amp; 6-folder .qdc Share Kits /06_Study_Chronicle/), $0.00 offline 9-slot triage, Aporia Atelier item-tree column, localhost 2-way Write Bridge, and FSRS Anki export.</p>
+          <div class="card-foot"><span>Open Repository (zotero-taxonomy-triage) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/zotero-taxonomy-constellation" target="_blank" rel="noopener" data-tone="constellation">
+          <div class="card-top"><span class="layer">L3 · ZOTERO</span><span class="ver">v1.6.0</span></div>
+          <h3>Taxonomy Constellation (Zotero)</h3>
+          <p>Interactive collection-wide evidence constellation, L3 Study Chronicle integration, wrong-file import guards, discipline methodology presets, and panoramic SVG / PDF 1.4 / Excalidraw mural export.</p>
+          <div class="card-foot"><span>Open Repository (zotero-taxonomy-constellation) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/zotero-citation-provenance" target="_blank" rel="noopener" data-tone="provenance">
+          <div class="card-top"><span class="layer">L4 · ZOTERO</span><span class="ver">v1.1.0</span></div>
+          <h3>Citation Provenance Auditor (Zotero)</h3>
+          <p>Docked Provenance Shield item-pane card, verbatim note &amp; .docx/.odt draft auditing against attached PDFs, L4 Study Chronicle recording, and offline Retraction Watch screening.</p>
+          <div class="card-foot"><span>Open Repository (zotero-citation-provenance) ↗</span></div>
+        </a>
+
+        <a class="card" href="https://github.com/Asstrole/zotero-atelier-organon" target="_blank" rel="noopener" data-tone="organon">
+          <div class="card-top"><span class="layer">L5 · ZOTERO</span><span class="ver">v1.1.0</span></div>
+          <h3>Atelier Organon (Zotero)</h3>
+          <p>Docked multi-model AI workbench inside Zotero with page-anchored context, Blueprint Studio, wrong-file import guards, and F4 Organon Suite Doctor + Capture Cart 2.0 ($0.00 Smart Black-out &amp; zoom) parity.</p>
+          <div class="card-foot"><span>Open Repository (zotero-atelier-organon) ↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="mcp">
+      <div class="section-head">
+        <h2>Model Context Protocol Bridge</h2>
+        <span>Local loopback connector for AI coding &amp; research agents</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="https://github.com/Asstrole/aporia-atelier-mcp" target="_blank" rel="noopener" data-tone="mcp">
+          <div class="card-top"><span class="layer">L5 · MCP BRIDGE</span><span class="ver">v1.2.0</span></div>
+          <h3>Aporia Atelier MCP</h3>
+          <p>Local-first stdlib MCP server (33 tools · 6 resources · 6 prompts; read-only Vault intelligence + approval-gated Zotero writes with opt-in strict read-only mode) bridging live Zotero selections, 9-slot palettes, Research Objectives, Pipeline Cohesion, Study Chronicle (L0 → L5), and NotebookLM packets to external AI agents.</p>
+          <div class="card-foot"><span>Open Repository (aporia-atelier-mcp) ↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="transparency">
+      <div class="section-head">
+        <h2>Testing Transparency &amp; Academic Citation (APA 7th &amp; BibTeX)</h2>
+        <span>Deterministic boundaries, runnable CI suites, and reproducible Methods notes</span>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-top"><span class="layer">DETERMINISTIC CORE</span><span class="ver">TESTING.md</span></div>
+          <h3>Deterministic Verification vs. Optional AI</h3>
+          <p>All citation parsing, quote-to-PDF page matching, REFI-QDA (.qdpx), SQLite Anki (.apkg), manuscript compilation (.docx/.tex/.qmd/.typ), and IRB pseudonym scrubbing execute in deterministic local code. Where optional BYOK or local Ollama models are enabled, model outputs pass through deterministic text-layer matching or human diff-before-apply review before writing.</p>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="layer">OPEN VERIFICATION</span><span class="ver">867 Offline Assertions</span></div>
+          <h3>Inspectable CI &amp; Public Beta Scope</h3>
+          <p>Every repository ships a root <code>TESTING.md</code>, <code>CITATION.cff</code>, <code>CONTRIBUTING.md</code>, <code>SECURITY.md</code>, and a standalone GitHub Actions workflow running offline unit and regression suites with zero live LLM calls, alongside candid Public Beta scope limits covering third-party themes, publisher PDF encodings, and OS window managers.</p>
+        </div>
+        <div class="card">
+          <div class="card-top"><span class="layer">APA 7TH §10.10 &amp; BIBTEX</span><span class="ver">CITATION.cff</span></div>
+          <h3>Citing in Dissertations &amp; Manuscripts</h3>
+          <p><strong>APA 7th:</strong> Aporia Atelier. (2026). <em>Aporia Atelier scholarly research suite</em> (Public Beta) [Computer software]. https://aporiaatelier.org</p>
+          <pre class="bib-box"><code>@software{aporia_atelier_suite_2026,
+  author  = {{Aporia Atelier}},
+  title   = {Aporia Atelier Scholarly Research Suite},
+  version = {2026.12-beta},
+  year    = {2026},
+  url     = {https://aporiaatelier.org},
+  license = {MIT}
+}</code></pre>
+          <p><strong>Sample Methods Note:</strong> Direct quotations and printed page locators were matched deterministically against local source PDFs using <em>Aporia Atelier</em> (Aporia Atelier, 2026) prior to manuscript compilation.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Aporia Atelier · Open-Source Scholarly Research Suite (MIT License) · Zero Tracking &amp; Zero Cookies</span>
+      <span><a href="https://github.com/Asstrole" target="_blank" rel="noopener">Aporia Atelier on GitHub</a></span>
+    </footer>
+  </main>
+</body>
+</html>
