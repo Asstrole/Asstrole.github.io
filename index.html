@@ -28,6 +28,8 @@
       --emerald: #34d399;
       --cyan: #38bdf8;
       --crimson: #f87171;
+      --amber: #fbbf24;
+      --copper: #fb923c;
       --shadow: 0 12px 40px rgba(0, 0, 0, 0.42);
     }
 
@@ -47,6 +49,8 @@
         --emerald: #047857;
         --cyan: #0369a1;
         --crimson: #b91c1c;
+        --amber: #b45309;
+        --copper: #c2410c;
         --shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
       }
     }
@@ -160,11 +164,25 @@
       gap: 14px;
       padding: 11px 15px;
       border-radius: 12px;
-      border: 1px solid var(--border-accent);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--callout-rail, var(--accent));
       background: var(--bg-card);
       font-size: 13.5px;
       color: var(--fg);
       box-shadow: var(--shadow);
+    }
+
+    .beta-callout-row.is-alert { --callout-rail: var(--amber); border-color: rgba(245, 158, 11, 0.32); }
+    .beta-callout-row.is-calm  { --callout-rail: var(--emerald); border-color: rgba(52, 211, 153, 0.3); }
+
+    .beta-callout-row a {
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .beta-callout-row a:hover {
+      text-decoration: underline;
     }
 
     .beta-callout-row img {
@@ -251,12 +269,25 @@
       border: 1px solid var(--border);
       border-left: 3px solid var(--qc-rail, var(--accent));
       background: var(--bg-card);
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      transition: transform 130ms ease, border-color 130ms ease, background 130ms ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--qc-rail, var(--accent)) 45%, var(--border));
+      border-left-color: var(--qc-rail, var(--accent));
+      background: var(--bg-card-hover);
     }
 
     .quick-card[data-path="zotero"]  { --qc-rail: var(--crimson); }
     .quick-card[data-path="hybrid"]  { --qc-rail: var(--accent); }
     .quick-card[data-path="nlm"]     { --qc-rail: var(--cyan); }
+
+    .quick-card .mini-action:hover {
+      border-color: color-mix(in srgb, var(--qc-rail, var(--accent)) 56%, var(--border));
+      color: var(--qc-rail, var(--accent));
+    }
 
     .quick-kicker {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -333,16 +364,24 @@
     }
 
     .showcase-tab {
+      --st-c: var(--accent);
       font-size: 12px;
       font-weight: 650;
       padding: 6px 12px;
       border-radius: 8px;
       border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
       background: transparent;
       color: var(--muted);
       cursor: pointer;
       transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
     }
+
+    .showcase-tab[data-tab="s-l0"]  { --st-c: var(--crimson); }
+    .showcase-tab[data-tab="s-l2"]  { --st-c: var(--cyan); }
+    .showcase-tab[data-tab="s-l3"]  { --st-c: var(--accent); }
+    .showcase-tab[data-tab="s-l35"] { --st-c: var(--copper); }
+    .showcase-tab[data-tab="s-l4"]  { --st-c: var(--amber); }
 
     .showcase-tab:hover {
       color: var(--fg);
@@ -350,9 +389,10 @@
     }
 
     .showcase-tab[aria-selected="true"] {
-      color: var(--fg);
+      color: var(--st-c);
       background: var(--bg-card);
-      border-color: var(--border-accent);
+      border-color: color-mix(in srgb, var(--st-c) 38%, var(--border));
+      border-bottom: 2px solid var(--st-c);
     }
 
     .showcase-panel {
@@ -370,6 +410,7 @@
       display: block;
       border-radius: 10px;
       border: 1px solid var(--border);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
     }
 
     .showcase-caption {
@@ -377,10 +418,18 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 10px;
+      margin-top: 11px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
       font-size: 12.5px;
       color: var(--muted);
+    }
+
+    .showcase-caption strong {
+      color: var(--fg);
     }
 
     /* ── Plugin Cards Grid ── */
@@ -573,13 +622,13 @@
         <a class="btn" href="SCHEMA.md">Open Schema</a>
       </div>
       <div class="beta-callouts">
-        <div class="beta-callout-row">
+        <div class="beta-callout-row is-alert">
           <img src="assets/bento-beta-alert.svg" width="72" height="44" alt="Beta Alert" />
           <div><strong>ALERT:</strong> This software is in <strong>Public Beta</strong>. Core workflows are feature-complete and heavily tested, though rough edges may remain: back up your vault and Zotero library first, and press <code>F4</code> (<strong>Organon Suite Doctor</strong>) or use the built-in reporting tools to file PII-scrubbed feedback effortlessly.</div>
         </div>
-        <div class="beta-callout-row">
+        <div class="beta-callout-row is-calm">
           <img src="assets/bento-suite-install.svg" width="72" height="44" alt="Suite Quick Install" />
-          <div><strong>CALM &amp; MODULAR BY DESIGN:</strong> Every plugin works <strong>100% standalone</strong> — start with a single Zotero <code>.xpi</code>, a single Obsidian BRAT slug, or the standalone <code>Zotero ↔ Agent ↔ NotebookLM</code> bridge. When multiple plugins are installed, left-ribbon icons consolidate automatically into a single Aporia Orb launcher and YAML property names remain 100% user-customizable (<a href="SCHEMA.md" style="color: var(--accent);">SCHEMA.md</a>).</div>
+          <div><strong>CALM &amp; MODULAR BY DESIGN:</strong> Every plugin works <strong>100% standalone</strong> — start with a single Zotero <code>.xpi</code>, a single Obsidian BRAT slug, or the standalone <code>Zotero ↔ Agent ↔ NotebookLM</code> bridge. When multiple plugins are installed, left-ribbon icons consolidate automatically into a single Aporia Orb launcher and YAML property names remain 100% user-customizable (<a href="SCHEMA.md">SCHEMA.md</a>).</div>
         </div>
       </div>
     </header>
@@ -914,16 +963,34 @@
     (function () {
       var tabs = document.querySelectorAll(".showcase-tab");
       var panels = document.querySelectorAll(".showcase-panel");
+      function activateShowcaseTab(btn, focusTab) {
+        var target = btn.getAttribute("data-tab");
+        for (var j = 0; j < tabs.length; j++) {
+          var isSel = tabs[j] === btn;
+          tabs[j].setAttribute("aria-selected", isSel ? "true" : "false");
+          tabs[j].setAttribute("tabindex", isSel ? "0" : "-1");
+        }
+        for (var k = 0; k < panels.length; k++) {
+          if (panels[k].id === target) panels[k].classList.add("is-active");
+          else panels[k].classList.remove("is-active");
+        }
+        if (focusTab && typeof btn.focus === "function") btn.focus();
+      }
       for (var i = 0; i < tabs.length; i++) {
+        tabs[i].setAttribute("tabindex", i === 0 ? "0" : "-1");
         tabs[i].addEventListener("click", function () {
-          var target = this.getAttribute("data-tab");
-          for (var j = 0; j < tabs.length; j++) {
-            tabs[j].setAttribute("aria-selected", tabs[j] === this ? "true" : "false");
-          }
-          for (var k = 0; k < panels.length; k++) {
-            if (panels[k].id === target) panels[k].classList.add("is-active");
-            else panels[k].classList.remove("is-active");
-          }
+          activateShowcaseTab(this, false);
+        });
+        tabs[i].addEventListener("keydown", function (ev) {
+          if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft" && ev.key !== "Home" && ev.key !== "End") return;
+          var list = Array.prototype.slice.call(tabs);
+          var idx = list.indexOf(this);
+          var nextIdx = 0;
+          if (ev.key === "ArrowRight") nextIdx = (idx + 1) % list.length;
+          else if (ev.key === "ArrowLeft") nextIdx = (idx - 1 + list.length) % list.length;
+          else if (ev.key === "End") nextIdx = list.length - 1;
+          ev.preventDefault();
+          activateShowcaseTab(list[nextIdx], true);
         });
       }
 
